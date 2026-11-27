@@ -76,7 +76,7 @@ label{display:block; font:11px var(--fm); color:var(--muted); text-transform:upp
 
 /* ============ ДАННЫЕ ПРОГРАММЫ ============ */
 var EXO = [
-  {id:'bench_bb',    name:'Жим штанги лёжа',                 type:'barbell',   group:'Грудь'},
+  {id:'bench_bb',    name:'Жим лёжа (штанга или Смит)',       type:'barbell',   group:'Грудь'},
   {id:'incline_db',  name:'Жим гантелей на наклонной скамье', type:'dumbbell',  group:'Грудь'},
   {id:'pec_deck',    name:'Бабочка',                          type:'machine',   group:'Грудь'},
   {id:'lat_raise',   name:'Махи гантелями в стороны',         type:'dumbbell',  group:'Плечи', seed:5},
@@ -99,34 +99,39 @@ var EXO = [
   {id:'db_flye',     name:'Разведение гантелей лёжа',          type:'dumbbell',  group:'Грудь'},
   {id:'crunch',      name:'Скручивания на пресс',             type:'bodyweight',group:'Пресс'},
   {id:'db_lunge',    name:'Выпады с гантелями',                type:'dumbbell',  group:'Ноги'},
-  {id:'calf_raise',  name:'Подъём на носки стоя',              type:'machine',   group:'Икры'}
+  {id:'calf_raise',  name:'Подъём на носки стоя',              type:'machine',   group:'Икры'},
+  {id:'smith_squat', name:'Присед в Смите',                    type:'machine',   group:'Ноги'},
+  {id:'cable_crunch',name:'Скручивания на блоке',              type:'machine',   group:'Пресс'},
+  {id:'plank',       name:'Планка (секунды — в поле «повт»)',  type:'bodyweight',group:'Пресс'}
 ];
 
 var PROGRAM = {
-  A: { label:'Тренировка A', sub:'Грудь · спина · руки · пресс', items:[
-    {ex:'bench_bb', sets:4, reps:'8–10'},
-    {ex:'incline_db', sets:3, reps:'10'},
-    {ex:'pec_deck', sets:3, reps:'12'},
-    {ex:'lat_raise', sets:4, reps:'12'},
-    {ex:'lat_pulldown', sets:4, reps:'10'},
-    {ex:'seated_row', sets:3, reps:'10'},
-    {ex:'triceps_rope', sets:3, reps:'10'},
-    {ex:'bicep_curl', sets:4, reps:'10', pair:'hammer_curl'},
-    {ex:'hammer_curl', sets:4, reps:'10', pair:'bicep_curl'},
-    {ex:'leg_raise', sets:3, reps:'15'}
+  A: { label:'Тренировка A', sub:'Ноги · грудь · спина · руки · пресс', items:[
+    {ex:'smith_squat', sets:4, reps:'8–10'},
+    {ex:'bench_bb', sets:4, reps:'6–10'},
+    {ex:'lat_pulldown', sets:3, reps:'8–12'},
+    {ex:'leg_curl', sets:3, reps:'10–12'},
+    {ex:'incline_db', sets:3, reps:'8–12'},
+    {ex:'seated_row', sets:3, reps:'10–12'},
+    {ex:'lat_raise', sets:3, reps:'12–15'},
+    {ex:'bicep_curl', sets:3, reps:'10–12', pair:'triceps_rope'},
+    {ex:'triceps_rope', sets:3, reps:'10–12', pair:'bicep_curl'},
+    {ex:'leg_raise', sets:3, reps:'12–15', pair:'plank'},
+    {ex:'plank', sets:3, reps:'30–45', pair:'leg_raise'}
   ]},
-  B: { label:'Тренировка B', sub:'Плечи · спина · ноги · поясница', items:[
-    {ex:'ohp_db', sets:4, reps:'8–10'},
-    {ex:'lat_raise', sets:4, reps:'12'},
-    {ex:'rear_delt', sets:3, reps:'12'},
-    {ex:'flat_db_press', sets:3, reps:'12'},
-    {ex:'lat_pulldown', sets:4, reps:'10'},
-    {ex:'seated_row', sets:3, reps:'10'},
-    {ex:'leg_press', sets:4, reps:'10'},
-    {ex:'leg_curl', sets:3, reps:'12'},
-    {ex:'bicep_curl', sets:4, reps:'10', pair:'hammer_curl'},
-    {ex:'hammer_curl', sets:4, reps:'10', pair:'bicep_curl'},
-    {ex:'hyper', sets:3, reps:'12'}
+  B: { label:'Тренировка B', sub:'Ноги · плечи · спина · грудь · руки · пресс', items:[
+    {ex:'leg_press', sets:4, reps:'10–12'},
+    {ex:'ohp_db', sets:3, reps:'8–10'},
+    {ex:'seated_row', sets:3, reps:'8–12'},
+    {ex:'flat_db_press', sets:3, reps:'8–12'},
+    {ex:'lat_pulldown', sets:3, reps:'10–12'},
+    {ex:'hyper', sets:3, reps:'12'},
+    {ex:'lat_raise', sets:3, reps:'12–15', pair:'rear_delt'},
+    {ex:'rear_delt', sets:3, reps:'12–15', pair:'lat_raise'},
+    {ex:'hammer_curl', sets:3, reps:'10–12', pair:'triceps_rope'},
+    {ex:'triceps_rope', sets:3, reps:'10–12', pair:'hammer_curl'},
+    {ex:'cable_crunch', sets:3, reps:'10–15', pair:'plank'},
+    {ex:'plank', sets:3, reps:'30–45', pair:'cable_crunch'}
   ]}
 };
 
